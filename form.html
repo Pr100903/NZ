@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 28px;
+      color: #FFA500;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    .required {
+      color: red;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #FFA500;
+      box-shadow: 0 0 4px rgba(255, 165, 0, 0.3);
+    }
+    button {
+      background-color: #FFA500;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #FF8C00;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    #statusMessage {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .optional {
+      font-size: 12px;
+      color: #999;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">☀️ NZ Essentials</div>
+  </div>
+
+  <form id="applicationForm">
+    <div class="form-group">
+      <label>Name of Authorised Person <span class="required">*</span></label>
+      <input type="text" id="authPerson" required>
+    </div>
+
+    <div class="form-group">
+      <label>Job Title <span class="required">*</span></label>
+      <input type="text" id="jobTitle" required>
+    </div>
+
+    <div class="form-group">
+      <label>Registered Name of the Entity <span class="required">*</span></label>
+      <input type="text" id="registeredName" required>
+    </div>
+
+    <div class="form-group">
+      <label>Trading Name (if any) <span class="optional">(Optional)</span></label>
+      <input type="text" id="tradingName">
+    </div>
+
+    <div class="form-group">
+      <label>Name of the Main Contact (if different) <span class="optional">(Optional)</span></label>
+      <input type="text" id="contactName">
+    </div>
+
+    <div class="form-group">
+      <label>Main Contact Phone Number <span class="required">*</span></label>
+      <input type="tel" id="phone" required>
+    </div>
+
+    <div class="form-group">
+      <label>Main Contact Email Address <span class="required">*</span></label>
+      <input type="email" id="email" required>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit</button>
+    <p id="statusMessage" aria-live="polite"></p>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="config.js"></script>
+<script src="pdfGenerator.js"></script>
+<script src="emailSender.js"></script>
+<script src="formHandler.js"></script>
+</body>
+</html>
