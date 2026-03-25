@@ -1,53 +1,9 @@
-// Startup diagnostics
-window.addEventListener("load", function() {
-  const errors = []
-  
-  if (!form) errors.push("❌ Form element not found")
-  if (!submitButton) errors.push("❌ Submit button not found")
-  if (!statusMessage) errors.push("❌ Status message element not found")
-  if (typeof generatePDF === "undefined") errors.push("❌ generatePDF function not loaded")
-  if (typeof sendEmail === "undefined") errors.push("❌ sendEmail function not loaded")
-  if (typeof emailjs === "undefined") errors.push("⚠️ EmailJS library not loaded yet (may load async)")
-  if (typeof window.jspdf === "undefined") errors.push("⚠️ jsPDF library not loaded yet (may load async)")
-  if (typeof CONFIG === "undefined") errors.push("❌ CONFIG object not loaded from config.js")
-  
-  if (errors.length > 0) {
-    if (statusMessage) {
-      statusMessage.textContent = "Setup Issues:\n" + errors.join("\n")
-      statusMessage.style.color = "red"
-    }
-    console.error("Form setup issues:", errors)
-  } else {
-    console.log("✓ All form dependencies loaded successfully")
-  }
-})
-
 const form = document.getElementById("applicationForm")
 const submitButton = document.getElementById("submitBtn")
 const statusMessage = document.getElementById("statusMessage")
 
-// Debug: Check if form is found
-if (!form) {
-  console.error("Form not found!")
-  document.body.innerHTML += "<p style='color:red;'>ERROR: Form element not found</p>"
-}
-
-if (!submitButton) {
-  console.error("Submit button not found!")
-}
-
-if (!statusMessage) {
-  console.error("Status message element not found!")
-}
-
-// Check if required functions exist
-if (typeof generatePDF === "undefined") {
-  console.error("generatePDF function not loaded")
-}
-
-if (typeof sendEmail === "undefined") {
-  console.error("sendEmail function not loaded")
-}
+// Backend API URL - Change if hosting elsewhere
+const API_URL = 'http://localhost:3000/api/submit-form'
 
 form?.addEventListener("submit", async function (e) {
   e.preventDefault()
@@ -65,17 +21,32 @@ form?.addEventListener("submit", async function (e) {
 
   submitButton.disabled = true
   submitButton.textContent = "Sending..."
-  statusMessage.textContent = "Generating PDF and sending email..."
+  statusMessage.textContent = "Submitting form..."
+  statusMessage.style.color = "blue"
 
   try {
-    const pdf = generatePDF(data)
-    await sendEmail(data, pdf)
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
 
-    statusMessage.textContent = "Application submitted successfully."
-    form.reset()
+    const result = await response.json()
+
+    if (response.ok) {
+      statusMessage.textContent = result.message || "Application submitted successfully!"
+      statusMessage.style.color = "green"
+      form.reset()
+    } else {
+      statusMessage.textContent = "Submission failed: " + (result.message || "Unknown error")
+      statusMessage.style.color = "red"
+    }
   } catch (error) {
     console.error(error)
-    statusMessage.textContent = "Submission failed: " + error.message
+    statusMessage.textContent = "Submission failed: " + error.message + ". Make sure the Node.js server is running on port 3000."
+    statusMessage.style.color = "red"
   } finally {
     submitButton.disabled = false
     submitButton.textContent = "Submit"
